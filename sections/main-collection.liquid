@@ -168,7 +168,13 @@
 
           {%- if collection.all_products_count > 0 -%}
             <motion-list class="card-grid card-grid--{{ section.settings.columns }} mobile:card-grid--{{ section.settings.columns_mobile }} grid relative">
-              {%- for product in collection.products -%}
+              {%- comment -%} Esgotados vão para o fim da página; a ordem escolhida pelo cliente vale dentro de cada grupo {%- endcomment -%}
+              {%- liquid
+                assign aura_in_stock = collection.products | where: 'available'
+                assign aura_sold_out = collection.products | where: 'available', false
+                assign aura_products = aura_in_stock | concat: aura_sold_out
+              -%}
+              {%- for product in aura_products -%}
                 {%- liquid
                   for block in section.blocks
                     if block.type == 'promotion'
