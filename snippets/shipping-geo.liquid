@@ -1,39 +1,32 @@
 {%- comment -%}
-  Caixa de frete com geolocalização do visitante.
-  - Usa window.auraGeo (do snippet aura-geo-detect) — não refetch
-  - Mostra cidade/UF do visitante + janela estimada de entrega
-  - Quando visitante é da Baixada Santista (SP): destaque verde "Frete GRÁTIS"
-  - Fallback silencioso pra "Brasil todo" se geo falhar
+  Calculadora de frete por CEP na página de produto.
+  - Cota no checkout real (Frenet + taxas da loja) pela Storefront API sem token,
+    num carrinho à parte: o carrinho do cliente não é tocado e nenhum evento de
+    "adicionou ao carrinho" é disparado.
+  - Guarda o último CEP no navegador e recalcula sozinho nas próximas páginas.
 {%- endcomment -%}
-<div class="aura-shipping aura-shipping--bs-free" data-aura-shipping-bs hidden>
+{%- liquid
+  assign aura_variant = product.selected_or_first_available_variant
+  assign aura_free_from = 29999
+-%}
+{%- if product.available -%}
+<div class="aura-shipping aura-cep" data-aura-cep data-variant="{{ aura_variant.id }}" data-price="{{ aura_variant.price }}" data-free-from="{{ aura_free_from }}">
   <div class="aura-shipping__icon" aria-hidden="true">
-    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="8" width="18" height="4" rx="1"/>
-      <path d="M12 8v13M19 12v7a2 2 0 01-2 2H7a2 2 0 01-2-2v-7"/>
-      <path d="M7.5 8a2.5 2.5 0 010-5C9 3 12 8 12 8M16.5 8a2.5 2.5 0 000-5C15 3 12 8 12 8"/>
-    </svg>
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h13v11H1zM14 8h4l4 4v3h-8z"/><circle cx="5.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>
   </div>
   <div class="aura-shipping__content">
-    <p class="aura-shipping__line"><strong>🎉 Frete GRÁTIS pro seu CEP!</strong></p>
-    <p class="aura-shipping__line aura-shipping__line--sub">Você é da Baixada Santista — entrega por nossa conta em <span data-aura-shipping-bs-city>Santos</span>.</p>
+    <form class="aura-cep__form" data-aura-cep-form novalidate>
+      <label class="aura-shipping__line" for="aura-cep-input"><strong>Calcule o frete</strong></label>
+      <div class="aura-cep__row">
+        <input id="aura-cep-input" class="aura-cep__input" type="text" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" aria-describedby="aura-cep-result">
+        <button class="aura-cep__btn" type="submit">Calcular</button>
+      </div>
+    </form>
+    <div id="aura-cep-result" class="aura-cep__result" data-aura-cep-result aria-live="polite"></div>
+    <p class="aura-shipping__line aura-shipping__line--sub">Frete grátis em compras acima de R$ 299,99.</p>
   </div>
 </div>
-<div class="aura-shipping" data-aura-shipping>
-  <div class="aura-shipping__icon" aria-hidden="true">
-    <img src="https://cdn.shopify.com/s/files/1/0761/7075/6259/files/correios_png.avif?v=1779862829"
-         alt="Correios" width="40" height="40" loading="lazy" decoding="async"
-         style="width:40px;height:40px;object-fit:contain">
-  </div>
-  <div class="aura-shipping__content">
-    <p class="aura-shipping__line">
-      <strong>Frete Expresso</strong>
-      <span data-aura-shipping-location>para todo o Brasil</span>
-    </p>
-    <p class="aura-shipping__line aura-shipping__line--sub" data-aura-shipping-eta>
-      Entrega em 3 a 8 dias úteis após o despacho.
-    </p>
-  </div>
-</div>
+{%- endif -%}
 <div class="aura-shipping aura-shipping--secure">
   <div class="aura-shipping__icon" aria-hidden="true">
     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
@@ -42,56 +35,99 @@
     <p class="aura-shipping__line aura-shipping__line--sub">Seus dados 100% seguros, do início ao fim da sua compra.</p>
   </div>
 </div>
+<style>
+  .aura-cep__row { display: flex; gap: 8px; margin-top: 8px; }
+  .aura-cep__input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid #d4d4d4; border-radius: 10px; font-size: 1rem; background: #fff; color: #171717; }
+  .aura-cep__input:focus-visible, .aura-cep__btn:focus-visible { outline: 2px solid #171717; outline-offset: 2px; }
+  .aura-cep__btn { height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #171717; color: #fff; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+  .aura-cep__btn[disabled] { opacity: .6; cursor: wait; }
+  .aura-cep__result { margin: 10px 0 6px; font-size: 0.9rem; color: #171717; }
+  .aura-cep__result:empty { display: none; }
+  .aura-cep__list { list-style: none; margin: 0; padding: 0; }
+  .aura-cep__list li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #f0f0f0; }
+  .aura-cep__list li:first-child { border-top: 0; }
+  .aura-cep__price { font-weight: 600; white-space: nowrap; }
+  .aura-cep__price--free { color: #15803d; }
+  .aura-cep__msg { margin: 0; color: #525252; }
+  .aura-cep__msg--error { color: #b91c1c; }
+</style>
 <script>
   (function(){
-    var BS_CITIES = ['santos','sao vicente','cubatao','guaruja','praia grande','mongagua','itanhaem','peruibe','bertioga'];
-    function normalize(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim(); }
-
-    var box = document.querySelector('[data-aura-shipping]');
-    var bsBox = document.querySelector('[data-aura-shipping-bs]');
+    var box = document.querySelector('[data-aura-cep]');
     if (!box || box.dataset.auraInit) return;
     box.dataset.auraInit = '1';
-    var locEl = box.querySelector('[data-aura-shipping-location]');
-    var etaEl = box.querySelector('[data-aura-shipping-eta]');
-    var bsCityEl = bsBox ? bsBox.querySelector('[data-aura-shipping-bs-city]') : null;
+    var form = box.querySelector('[data-aura-cep-form]');
+    var input = form.querySelector('input');
+    var btn = form.querySelector('button');
+    var out = box.querySelector('[data-aura-cep-result]');
+    // shortcut: versão da Storefront API fixa; trocar quando a Shopify aposentar 2025-10
+    var API = '/api/2025-10/graphql.json';
+    var KEY = 'aura_cep';
 
-    // Espera o geo global resolver (do snippet aura-geo-detect)
-    var geoPromise = window.auraGeo || Promise.resolve(null);
-    geoPromise.then(function(d){
-      if (!d || (d.country_code && d.country_code !== 'BR')) return;
-      if (!d.city) return;
-      var isBS = (d.region_code === 'SP' && BS_CITIES.indexOf(normalize(d.city)) >= 0);
-      if (isBS) {
-        // Esconde o card normal, mostra o destaque BS
-        box.hidden = true;
-        if (bsBox) {
-          bsBox.hidden = false;
-          if (bsCityEl) bsCityEl.textContent = d.city;
-        }
-        return;
-      }
-      // Cliente fora da BS: card normal com cidade/janela estimada
-      var uf = d.region_code || d.region || '';
-      locEl.textContent = 'para ' + d.city + (uf ? ', ' + uf : '');
-      etaEl.innerHTML = 'Entrega estimada entre <strong>' + range(uf) + '</strong>.';
+    // Faixas de CEP por UF (5 primeiros dígitos). A API exige o estado junto do CEP.
+    var UF = [[1000,19999,'SP'],[20000,28999,'RJ'],[29000,29999,'ES'],[30000,39999,'MG'],[40000,48999,'BA'],[49000,49999,'SE'],[50000,56999,'PE'],[57000,57999,'AL'],[58000,58999,'PB'],[59000,59999,'RN'],[60000,63999,'CE'],[64000,64999,'PI'],[65000,65999,'MA'],[66000,68899,'PA'],[68900,68999,'AP'],[69000,69299,'AM'],[69300,69399,'RR'],[69400,69899,'AM'],[69900,69999,'AC'],[70000,72799,'DF'],[72800,72999,'GO'],[73000,73699,'DF'],[73700,76799,'GO'],[76800,76999,'RO'],[77000,77999,'TO'],[78000,78899,'MT'],[79000,79999,'MS'],[80000,87999,'PR'],[88000,89999,'SC'],[90000,99999,'RS']];
+    function ufOf(digits){ var p = parseInt(digits.slice(0,5),10); for (var i=0;i<UF.length;i++){ if (p>=UF[i][0] && p<=UF[i][1]) return UF[i][2]; } return null; }
+    function mask(v){ var d = v.replace(/\D/g,'').slice(0,8); return d.length>5 ? d.slice(0,5)+'-'+d.slice(5) : d; }
+    function money(n){ return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+    function show(html){ out.innerHTML = html; }
+    function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+    function gql(query, variables, deferred){
+      return fetch(API, { method:'POST', credentials:'omit',
+        headers: { 'Content-Type':'application/json', 'Accept': deferred ? 'multipart/mixed; deferSpec=20220824, application/json' : 'application/json' },
+        body: JSON.stringify({ query: query, variables: variables })
+      }).then(function(r){ return r.text(); });
+    }
+    // Resposta @defer vem em partes multipart; junta os JSON de cada parte.
+    function parts(text){ var res=[]; text.split('--graphql').forEach(function(p){ var i=p.indexOf('{'); if(i<0) return; try{ res.push(JSON.parse(p.slice(i).trim())); }catch(e){} }); return res; }
+
+    function quote(digits){
+      var uf = ufOf(digits);
+      if (!uf) return Promise.reject(new Error('cep'));
+      var qty = parseInt((document.querySelector('.product__info input[name="quantity"], product-form input[name="quantity"], input[name="quantity"]')||{}).value,10) || 1;
+      var variantInput = document.querySelector('form[action*="/cart/add"] [name="id"]');
+      var variant = (variantInput && variantInput.value) || box.dataset.variant;
+      var create = 'mutation($input: CartInput!){ cartCreate(input:$input){ cart{ id } userErrors{ message } } }';
+      var read = 'query($id: ID!){ cart(id:$id){ id ... @defer { deliveryGroups(first:5, withCarrierRates: true){ nodes{ deliveryOptions{ title estimatedCost{ amount } } } } } } }';
+      return gql(create, { input: { lines: [{ merchandiseId: 'gid://shopify/ProductVariant/'+variant, quantity: qty }], buyerIdentity: { countryCode: 'BR' },
+        delivery: { addresses: [{ selected: true, address: { deliveryAddress: { countryCode: 'BR', provinceCode: uf, zip: digits.slice(0,5)+'-'+digits.slice(5) } } }] } } })
+      .then(function(t){ var j = JSON.parse(t); var cart = j.data && j.data.cartCreate && j.data.cartCreate.cart; if (!cart) throw new Error('cart'); return gql(read, { id: cart.id }, true); })
+      .then(function(t){
+        var opts = [];
+        parts(t).forEach(function(p){ (p.incremental||[]).forEach(function(inc){ var g = inc.data && inc.data.deliveryGroups; if (g) g.nodes.forEach(function(n){ opts = opts.concat(n.deliveryOptions); }); }); });
+        return { opts: opts, qty: qty };
+      });
+    }
+
+    function run(digits){
+      btn.disabled = true;
+      show('<p class="aura-cep__msg">Calculando…</p>');
+      quote(digits).then(function(res){
+        if (!res.opts.length) { show('<p class="aura-cep__msg aura-cep__msg--error">Não encontramos frete para este CEP. Confira o número ou fale com a gente no WhatsApp.</p>'); return; }
+        try { localStorage.setItem(KEY, digits); } catch(e){}
+        var free = (parseInt(box.dataset.price,10) * res.qty) >= parseInt(box.dataset.freeFrom,10);
+        res.opts.sort(function(a,b){ return parseFloat(a.estimatedCost.amount) - parseFloat(b.estimatedCost.amount); });
+        var html = '<ul class="aura-cep__list">';
+        res.opts.forEach(function(o){
+          var v = parseFloat(o.estimatedCost.amount);
+          var isFree = free || v === 0;
+          html += '<li><span>'+esc(o.title)+'</span><span class="aura-cep__price'+(isFree?' aura-cep__price--free':'')+'">'+(isFree?'Grátis':money(v))+'</span></li>';
+        });
+        show(html + '</ul>');
+      }).catch(function(e){
+        show('<p class="aura-cep__msg aura-cep__msg--error">'+(e.message==='cep' ? 'CEP inválido. Digite os 8 números.' : 'Não foi possível calcular agora. O frete aparece no checkout.')+'</p>');
+      }).then(function(){ btn.disabled = false; });
+    }
+
+    input.addEventListener('input', function(){ input.value = mask(input.value); });
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var d = input.value.replace(/\D/g,'');
+      if (d.length !== 8) { show('<p class="aura-cep__msg aura-cep__msg--error">CEP inválido. Digite os 8 números.</p>'); input.focus(); return; }
+      run(d);
     });
 
-    function range(uf){
-      var sudeste = ['SP','RJ','MG','ES'], sul = ['PR','SC','RS'], centro = ['DF','GO','MT','MS'];
-      var nordeste = ['BA','PE','CE','MA','PI','PB','RN','AL','SE'], norte = ['AM','PA','AP','RR','RO','AC','TO'];
-      var min, max;
-      if (sudeste.indexOf(uf)>=0) { min=2; max=4; }
-      else if (sul.indexOf(uf)>=0) { min=3; max=5; }
-      else if (centro.indexOf(uf)>=0) { min=4; max=6; }
-      else if (nordeste.indexOf(uf)>=0) { min=5; max=8; }
-      else if (norte.indexOf(uf)>=0) { min=6; max=10; }
-      else { min=3; max=8; }
-      return fmt(addBusinessDays(new Date(), min)) + ' e ' + fmt(addBusinessDays(new Date(), max));
-    }
-    function addBusinessDays(d, n){ var nd = new Date(d); var c = 0; while(c<n){ nd.setDate(nd.getDate()+1); var w = nd.getDay(); if(w!==0 && w!==6) c++; } return nd; }
-    function fmt(d){
-      var meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-      return d.getDate() + ' de ' + meses[d.getMonth()];
-    }
+    var saved = null; try { saved = localStorage.getItem(KEY); } catch(e){}
+    if (saved && /^\d{8}$/.test(saved)) { input.value = mask(saved); run(saved); }
   })();
 </script>

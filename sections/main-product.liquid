@@ -129,7 +129,7 @@
             {%- when 'title' -%}
               <div class="product__title{% if block.settings.show_price %} with-price{% endif %}" {{ block.shopify_attributes }}>
                 <h1 class="leading-none font-bold {{ block.settings.title_size }} mobile:{{ block.settings.title_size_mobile }} col-span-full">
-                  <split-words class="split-words flex flex-wrap" data-animate="fade-up">{{ product.title }}</split-words>
+                  <split-words class="split-words flex flex-wrap" data-animate="fade-up">{%- render 'aura-title', title: product.title -%}</split-words>
                 </h1>
 
                 {%- if block.settings.show_price -%}
@@ -493,7 +493,7 @@
 
             <div class="grid gap-2">
               <div class="grid gap-1">
-                <p class="text-base font-medium leading-tight">{{ product.title }}</p>
+                <p class="text-base font-medium leading-tight">{%- render 'aura-title', title: product.title -%}</p>
                 {%- unless product.has_only_default_variant -%}
                   <sticky-variant-title class="block text-xs text-opacity leading-tight" form="{{ product_form_id }}">
                     {{- product.selected_or_first_available_variant.title -}}

@@ -1,0 +1,31 @@
+{%- comment -%}
+  Mostra títulos cadastrados em CAIXA ALTA (vindos do Bling) em formato de título.
+  Só mexe na exibição; título no cadastro, SEO e dados estruturados ficam como estão.
+  Uso: {% render 'aura-title', title: product.title %}
+{%- endcomment -%}
+{%- liquid
+  assign aura_up = title | upcase
+  if title != aura_up
+    echo title | escape
+  else
+    assign aura_keep = 'EDP,EDT,EDC,II,III,IV,VIP,VT,PDRN,CER-100,A+' | split: ','
+    assign aura_small = 'DE,DA,DO,DAS,DOS,E,X' | split: ','
+    assign aura_digits = '0123456789'
+    assign aura_out = ''
+    assign aura_words = title | split: ' '
+    for w in aura_words
+      assign first = w | slice: 0
+      if aura_keep contains w
+        assign piece = w
+      elsif aura_digits contains first
+        assign piece = w | downcase
+      elsif aura_small contains w and forloop.first == false
+        assign piece = w | downcase
+      else
+        assign piece = w | downcase | capitalize
+      endif
+      assign aura_out = aura_out | append: piece | append: ' '
+    endfor
+    echo aura_out | strip | escape
+  endif
+-%}

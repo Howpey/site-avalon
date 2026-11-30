@@ -232,7 +232,7 @@
       <div class="product-card__details flex flex-col gap-2 w-full">
         <p class="grow">
           <a class="product-card__title reversed-link text-base font-medium leading-tight" href="{{ product_url }}">
-            {{- product.title | escape -}}
+            {%- render 'aura-title', title: product.title -%}
           </a>
           {%- comment -%} Judge.me preview badge — estrelas + nº de avaliações compactos sob o título {%- endcomment -%}
           <span class="jdgm-widget jdgm-preview-badge product-card__jdgm" data-id="{{ product.id }}" style="display:block;margin-top:4px"></span>
