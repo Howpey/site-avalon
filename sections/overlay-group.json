@@ -20,9 +20,9 @@
         "show_view_cart_button": true,
         "show_checkout_button": true,
         "show_free_shipping_bar": true,
-        "free_shipping_minimum_amount": "299,99",
+        "free_shipping_minimum_amount": "299.99",
         "cart_recommendations_enabled": true,
-        "cart_recommendations_heading": "You may also like",
+        "cart_recommendations_heading": "Você também pode gostar",
         "cart_recommendations_limit": 5,
         "show_cart_recommendations_vendor": false,
         "show_cart_recommendations_price": true,
@@ -201,7 +201,7 @@
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "We use cookies",
+            "heading": "Usamos cookies",
             "heading_size": "text-lg-2xl",
             "heading_tag": "h2",
             "highlighted_text": "none",
@@ -211,7 +211,7 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>This site uses cookies for better user experience and analytics.</p>",
+            "text": "<p>Este site usa cookies para melhorar sua experiência e medir o desempenho da loja.</p>",
             "text_size": "text-base",
             "text_max_size": 32,
             "text_font": "body",
@@ -230,8 +230,8 @@
         "buttons": {
           "type": "buttons",
           "settings": {
-            "button_label_1": "Accept",
-            "button_label_2": "Decline"
+            "button_label_1": "Aceitar",
+            "button_label_2": "Recusar"
           }
         }
       },
@@ -261,7 +261,7 @@
           "type": "home",
           "settings": {
             "custom_icon": "",
-            "title": "Home"
+            "title": "Início"
           }
         },
         "mobile-dock-1": {
@@ -275,14 +275,14 @@
           "type": "search",
           "settings": {
             "custom_icon": "",
-            "title": "Search"
+            "title": "Buscar"
           }
         },
         "mobile-dock-3": {
           "type": "link",
           "settings": {
             "custom_icon": "",
-            "title": "Shop",
+            "title": "Loja",
             "link": "shopify://collections/all"
           }
         },
@@ -290,14 +290,14 @@
           "type": "cart",
           "settings": {
             "custom_icon": "",
-            "title": "Cart"
+            "title": "Carrinho"
           }
         },
         "mobile-dock-5": {
           "type": "account",
           "settings": {
             "custom_icon": "",
-            "title": "Account"
+            "title": "Conta"
           }
         }
       },

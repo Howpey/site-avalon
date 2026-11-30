@@ -50,7 +50,12 @@
 
     <slider-element id="Slider-{{ section.id }}" class="grid slider{% if section.settings.carousel_on_desktop %} slider--desktop{% endif %}{% if section.settings.swipe_on_mobile %} slider--tablet{% endif %}" selector=".card-grid>.card">
       <motion-list class="product-grid card-grid card-grid--{{ section.settings.columns }} mobile:card-grid--{{ section.settings.columns_mobile }} grid">
-        {%- for product in products limit: section.settings.product_limit -%}
+        {%- comment -%} Esgotados ficam fora do carrossel; o limite conta só os disponíveis {%- endcomment -%}
+        {%- assign aura_shown = 0 -%}
+        {%- for product in products -%}
+          {%- unless product.available -%}{%- continue -%}{%- endunless -%}
+          {%- if aura_shown >= section.settings.product_limit -%}{%- break -%}{%- endif -%}
+          {%- assign aura_shown = aura_shown | plus: 1 -%}
           {%- render 'product-card',
             product: product,
             lazy_load: false,

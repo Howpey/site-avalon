@@ -30,7 +30,7 @@
           "type": "announcement",
           "settings": {
             "icon": "none",
-            "text": "Bem vindo ao nosso site",
+            "text": "5% de desconto no Pix",
             "link": "",
             "hide_icon_mobile": true,
             "text_mobile": "",
@@ -43,7 +43,7 @@
           "settings": {
             "icon": "email",
             "text": "Alguma dúvida? Nos envie uma mensagem",
-            "link": "",
+            "link": "shopify://pages/contato",
             "hide_icon_mobile": true,
             "text_mobile": "",
             "highlighted_text": "none",

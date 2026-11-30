@@ -597,10 +597,10 @@
       "url": "{{ shop.url }}{{ product.url }}",
       {%- if is_barcode_available and is_valid_gtin_length %}
         "{{ gtin_option }}": {{ product_variant.barcode | json }},
-        "productId": {{ product_variant.barcode | json }},
+        "productID": {{ product_variant.barcode | json }},
       {%- elsif is_barcode_available %}
         "mpn": {{ product_variant.barcode | json }},
-        "productId": {{ product_variant.barcode | json }},
+        "productID": {{ product_variant.barcode | json }},
       {%- endif -%}
       "image": [
         {%- for media in product.media limit: 5 -%}

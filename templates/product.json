@@ -339,8 +339,8 @@
           "settings": {
             "icon": "users",
             "custom_icon": "",
-            "heading": "Transparência",
-            "text": "<p>Informamos claramente original ou inspiração.</p>",
+            "heading": "100% original",
+            "text": "<p>Todos os perfumes são originais, com nota fiscal.</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
@@ -413,6 +413,7 @@
     },
     "google_reviews_card": {
       "type": "custom-liquid",
+      "disabled": true,
       "settings": {
         "liquid": "<div style=\"max-width:1200px;margin:0 auto;padding:0 16px\"><div class=\"aura-google-reviews\"><div class=\"aura-google-reviews__brand\"><div class=\"aura-google-reviews__avatar\">A</div><div><p class=\"aura-google-reviews__title\">Avalon Parfum</p><span class=\"aura-google-reviews__rating\">★★★★★ Em construção</span><div class=\"aura-google-reviews__count\">Conectaremos as avaliações do Google em breve</div></div></div><a class=\"aura-google-reviews__cta\" href=\"https://g.page/r/avalon-parfum/review\" target=\"_blank\" rel=\"noopener\">Deixe um comentário</a></div></div>",
         "color_text": "",
