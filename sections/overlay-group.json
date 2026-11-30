@@ -58,7 +58,7 @@
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Ganhe <em>10% de desconto</em> na primeira compra",
+            "heading": "Ganhe <em>5% de desconto</em> na primeira compra",
             "heading_size": "text-2xl lg:text-3xl",
             "heading_tag": "h2",
             "highlighted_text": "scribble",
@@ -79,7 +79,7 @@
         "text-2": {
           "type": "text",
           "settings": {
-            "text": "<p>Cadastre seu e-mail e receba o cupom <strong>BEMVINDO10</strong> pra usar agora. Também enviamos novidades, lançamentos exclusivos e promoções fechadas pra base.</p>",
+            "text": "<p>Cadastre seu e-mail e receba o cupom <strong>BEMVINDO5</strong> pra usar agora. Também enviamos novidades, lançamentos exclusivos e promoções fechadas pra base.</p>",
             "text_size": "text-sm",
             "text_max_size": 32,
             "text_font": "body",
@@ -95,7 +95,7 @@
         "floating": {
           "type": "floating",
           "settings": {
-            "heading": "Ganhe 10%",
+            "heading": "Ganhe 5%",
             "content_position": "left-0",
             "show_social": true,
             "social_heading": "Siga a gente",
@@ -119,7 +119,7 @@
         "mode": "enabled",
         "only_homepage": false,
         "only_visitor": true,
-        "delay": 6,
+        "delay": 20,
         "expiry": 14,
         "text_alignment": "left",
         "content_position": "right-0",
