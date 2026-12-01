@@ -94,7 +94,7 @@
       .then(function(t){ var j = JSON.parse(t); var cart = j.data && j.data.cartCreate && j.data.cartCreate.cart; if (!cart) throw new Error('cart'); return gql(read, { id: cart.id }, true); })
       .then(function(t){
         var opts = [];
-        parts(t).forEach(function(p){ (p.incremental||[]).forEach(function(inc){ var g = inc.data && inc.data.deliveryGroups; if (g) g.nodes.forEach(function(n){ opts = opts.concat(n.deliveryOptions); }); }); });
+        parts(t).forEach(function(p){ (p.incremental||[]).forEach(function(inc){ if (inc.errors) throw new Error('busy'); /* Shopify limita cotações em rajada: cai na mensagem "frete no checkout" */ var g = inc.data && inc.data.deliveryGroups; if (g) g.nodes.forEach(function(n){ opts = opts.concat(n.deliveryOptions); }); }); });
         return { opts: opts, qty: qty };
       });
     }

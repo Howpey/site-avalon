@@ -1,0 +1,53 @@
+{%- comment -%}
+  Brinde automático: coloca a "Miniatura surpresa" no carrinho quando os demais itens somam R$ 400
+  e tira quando caem abaixo disso.
+  O preço zero vem do desconto automático "Miniatura grátis acima de R$ 400" (admin > Descontos);
+  este script só cuida da linha no carrinho. Sem o produto do brinde disponível, nada é renderizado.
+  shortcut: handle e valor mínimo fixos aqui; trocar junto se o desconto mudar no admin.
+{%- endcomment -%}
+{%- liquid
+  assign aura_gift = all_products['miniatura-surpresa-brinde']
+  assign aura_gift_variant = aura_gift.selected_or_first_available_variant
+-%}
+{%- if aura_gift_variant.available -%}
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    if (!window.theme || !theme.pubsub) return;
+    var ID = {{ aura_gift_variant.id }}, MIN = 40000, busy = false, failedAt = null;
+
+    function apply(cart){
+      var gift = null, rest = 0;
+      cart.items.forEach(function(i){ if (i.variant_id === ID) gift = i; else rest += i.final_line_price; });
+      var have = gift ? gift.quantity : 0;
+      // Brinde cobrado = o desconto não entrou (regra mudou no admin): tira e não insiste neste valor.
+      if (have === 1 && gift.final_line_price > 0) failedAt = rest;
+      var want = (rest >= MIN && failedAt !== rest) ? 1 : 0;
+      if (have === want) return;
+
+      var sections = [];
+      document.documentElement.dispatchEvent(new CustomEvent('cart:bundled-sections', { bubbles: true, detail: { sections: sections } }));
+      var updates = {}; updates[ID] = want;
+      return fetch(theme.routes.cart_update_url, Object.assign({}, theme.utils.fetchConfig(), { body: JSON.stringify({ updates: updates, sections: sections }) }))
+        .then(function(r){ return r.json(); })
+        .then(function(state){
+          if (!state.items) return;
+          theme.pubsub.publish(theme.pubsub.PUB_SUB_EVENTS.cartUpdate, { cart: state });
+          return apply(state);
+        });
+    }
+
+    function sync(){
+      if (busy) return;
+      busy = true;
+      fetch(theme.routes.cart_url + '.js', { headers: { 'Accept': 'application/json' } })
+        .then(function(r){ return r.json(); })
+        .then(apply)
+        .catch(function(){})
+        .then(function(){ busy = false; });
+    }
+
+    theme.pubsub.subscribe(theme.pubsub.PUB_SUB_EVENTS.cartUpdate, sync);
+    {% if cart.item_count > 0 %}sync();{% endif %}
+  });
+</script>
+{%- endif -%}

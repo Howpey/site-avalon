@@ -175,6 +175,8 @@
                 assign aura_products = aura_in_stock | concat: aura_sold_out
               -%}
               {%- for product in aura_products -%}
+                {%- comment -%} O brinde automático não é vendido avulso {%- endcomment -%}
+                {%- if product.type == 'Brinde' -%}{%- continue -%}{%- endif -%}
                 {%- liquid
                   for block in section.blocks
                     if block.type == 'promotion'
