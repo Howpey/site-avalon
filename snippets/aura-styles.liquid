@@ -121,8 +121,9 @@
     column-gap: 8px;
     row-gap: 2px;
   }
-  .product-card__price-stack .price { column-gap: 8px; row-gap: 0; font-variant-numeric: tabular-nums; }
-  .product-card__price-stack .price__regular {
+  /* contents: preço, riscado e % viram itens da mesma linha; no card estreito riscado + % descem juntos */
+  .product-card__price-stack .aura-price-row .price { display: contents; }
+  .product-card__price-stack .price { font-variant-numeric: tabular-nums; }  .product-card__price-stack .price__regular {
     color: #171717;
     font-size: 1.0625rem;
     font-weight: 600;
