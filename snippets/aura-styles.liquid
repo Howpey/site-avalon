@@ -165,7 +165,11 @@
   .product__info .product__price .price__sale:before,
   .sticky-buy-button .price__sale:before { content: none; }
   .product__info .product__price .aura-price-off { font-size: 0.85rem; }
-  .aura-pdp-pix { margin: 10px 0 0; }
+  /* preço, Pix e parcelas formam um grupo: sem a margem de bloco do tema entre eles */
+  .product__info .product__price { row-gap: 0; }
+  .product__info > :has(> .aura-pdp-pix),
+  .product__info > :has(> .aura-pdp-installments) { margin-top: 0 !important; }
+  .aura-pdp-pix { margin: 8px 0 0; }
   .aura-pdp-installments {
     display: flex;
     align-items: center;
