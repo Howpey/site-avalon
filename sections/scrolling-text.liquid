@@ -5,6 +5,11 @@
     {%- render 'section-variables', section: section -%}
     --section-grid-gap: {{ section.settings.grid_horizontal }}px;
   }
+  {%- assign bg_brightness = section.settings.color_background | color_brightness -%}
+  {%- if section.settings.color_background != blank and bg_brightness < 100 -%}
+  {%- comment -%} fundo escuro: logos pretos viram brancos {%- endcomment -%}
+  #shopify-section-{{ section.id }} .scrolling-text__item img { filter: brightness(0) invert(1); }
+  {%- endif -%}
 </style>
 
 <div class="section section--padding{% if section.settings.divider %} section--divider{% endif %}{% if section.settings.rounded %} section--rounded relative{% endif %}{% if section.settings.enable_twin %} section--plain{% endif %}">
