@@ -146,6 +146,12 @@
   .product-card__installments-mini svg { opacity: .55; flex: 0 0 auto; margin-top: 2px; }
   .product-card__installments-mini strong { color: #404040; font-weight: 600; }
 
+  /* Home: o selo giratório do destaque fica metade para fora do topo da seção.
+     O tema limita o padding a 40px abaixo de telas bem largas; aqui garante o espaço. */
+  @media (min-width: 750px) {
+    [id$="__featured-product"] .section--padding { padding-top: 88px; }
+  }
+
   /* === Página do produto: mesmo bloco de preço do card === */
   .product__info .product__price .aura-price-row { column-gap: 10px; }
   .product__info .product__price .price { font-variant-numeric: tabular-nums; }
