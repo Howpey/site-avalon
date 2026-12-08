@@ -169,12 +169,14 @@
   .product__info .product__price { row-gap: 0; }
   .product__info > :has(> .aura-pdp-pix),
   .product__info > :has(> .aura-pdp-installments) { margin-top: 0 !important; }
-  .aura-pdp-pix { margin: 8px 0 0; }
+  /* padding, não margem: o .rte do tema zera a margem do primeiro filho */
+  .aura-pdp-pix { padding-top: 10px; }
   .aura-pdp-installments {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: 6px 0 0;
+    margin: 0;
+    padding-top: 6px;
     font-size: 0.875rem;
     color: #525252;
     line-height: 1.35;
