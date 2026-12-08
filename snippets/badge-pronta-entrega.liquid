@@ -1,11 +1,11 @@
 {%- comment -%}
-  Badge "Produto a Pronta Entrega" — gradiente dourado com brilho animado.
+  Badge "Produto a Pronta Entrega" — creme chapado com ícone do tema.
   Aparece automaticamente quando product.available == true.
   Params:
     product (obrigatório)
 {%- endcomment -%}
 {%- if product.available -%}
 <span class="aura-badge-pronta">
-  ✦ Produto a Pronta Entrega
+  {%- render 'icon-accordion', icon: 'check_mark', size: 'xs' -%}Produto a Pronta Entrega
 </span>
 {%- endif -%}

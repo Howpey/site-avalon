@@ -3,29 +3,24 @@
   Incluído via {% render 'aura-styles' %} no css-variables.liquid (head global).
 {%- endcomment -%}
 <style>
-  /* === Pix price badge === */
+  /* === Preço Pix: linha em dourado escuro (7.2:1 no branco) === */
   .aura-pix {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    /* dourado escurecido: texto branco passa de 4.5:1 */
-    background: linear-gradient(135deg, #8f6b33 0%, #7d5c2a 100%);
-    color: #fff;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    line-height: 1;
+    gap: 8px;
+    color: #7a5a26;
+    font-size: 0.95rem;
+    line-height: 1.2;
     font-weight: 500;
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
-  /* Pix no card: linha discreta em dourado escuro (7.2:1 no branco), sem pílula */
-  .aura-pix--sm { background: none; color: #7a5a26; padding: 0; border-radius: 0; font-size: 0.78rem; gap: 5px; font-variant-numeric: tabular-nums; }
-  .aura-pix--sm .aura-pix__icon { width: 12px; height: 12px; }
-  .aura-pix__icon { flex: 0 0 auto; }
-  .aura-pix strong { font-weight: 700; letter-spacing: -.01em; }
-  .aura-pix__label { opacity: .9; font-weight: 400; }
-  .aura-pix--sm strong { font-weight: 600; }
-  .aura-pix--sm .aura-pix__label { opacity: 1; color: #525252; }
+  .aura-pix__icon { flex: 0 0 auto; width: 16px; height: 16px; }
+  .aura-pix strong { font-weight: 600; letter-spacing: -.01em; }
+  .aura-pix__label { color: #525252; font-weight: 400; }
+  /* ícone + gap iguais aos da linha de parcelas, pro texto alinhar */
+  .aura-pix--sm { font-size: 0.78rem; gap: 6px; }
+  .aura-pix--sm .aura-pix__icon { width: 14px; height: 14px; }
 
   /* === Cashback line === */
   .aura-cashback {
@@ -54,33 +49,27 @@
 
   /* === Pronta Entrega badge === */
   .aura-badge-pronta {
-    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    background: linear-gradient(90deg, #fdf6e9 0%, #faecd1 50%, #fdf6e9 100%);
-    background-size: 200% 100%;
+    gap: 5px;
+    padding: 4px 10px 4px 8px;
+    background: #fdf6e9;
     color: #856200;
-    border: 1px solid #e6c98a;
     border-radius: 999px;
-    font-size: 0.82rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    overflow: hidden;
-    animation: aura-shine 3s linear infinite;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
   }
-  @keyframes aura-shine {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-  }
+  .aura-badge-pronta .icon,
+  .aura-badge-envio .icon { width: 14px; height: 14px; flex: 0 0 auto; }
 
   /* === Envio Rápido badge === */
   .aura-badge-envio {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 3px 10px;
+    gap: 5px;
+    padding: 4px 10px 4px 8px;
     background: #ecfdf5;
     color: #166534;
     border-radius: 999px;
@@ -122,7 +111,7 @@
     row-gap: 2px;
   }
   /* contents: preço, riscado e % viram itens da mesma linha; no card estreito riscado + % descem juntos */
-  .product-card__price-stack .aura-price-row .price { display: contents; }
+  .aura-price-row .price { display: contents; }
   .product-card__price-stack .price { font-variant-numeric: tabular-nums; }  .product-card__price-stack .price__regular {
     color: #171717;
     font-size: 1.0625rem;
@@ -131,7 +120,7 @@
     line-height: 1.2;
   }
   .product-card__price-stack .price__sale {
-    color: #8a8a8a;
+    color: #767676;
     font-size: 0.78rem;
     text-decoration: line-through;
     text-decoration-thickness: 1px;
@@ -156,6 +145,40 @@
   }
   .product-card__installments-mini svg { opacity: .55; flex: 0 0 auto; margin-top: 2px; }
   .product-card__installments-mini strong { color: #404040; font-weight: 600; }
+
+  /* === Página do produto: mesmo bloco de preço do card === */
+  .product__info .product__price .aura-price-row { column-gap: 10px; }
+  .product__info .product__price .price { font-variant-numeric: tabular-nums; }
+  .product__info .product__price .price__regular {
+    color: #171717;
+    font-size: 1.625rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+  .product__info .product__price .price__sale,
+  .sticky-buy-button .price__sale {
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+  }
+  .product__info .product__price .price__sale { color: #767676; font-size: 0.95rem; }
+  .product__info .product__price .price__sale:before,
+  .sticky-buy-button .price__sale:before { content: none; }
+  .product__info .product__price .aura-price-off { font-size: 0.85rem; }
+  .aura-pdp-pix { margin: 10px 0 0; }
+  .aura-pdp-installments {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 0;
+    font-size: 0.875rem;
+    color: #525252;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+  }
+  .aura-pdp-installments svg { opacity: .55; flex: 0 0 auto; }
+  .aura-pdp-installments strong { color: #171717; font-weight: 600; }
+  .aura-pdp-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
 
   /* === Google Reviews placeholder === */
   .aura-google-reviews {

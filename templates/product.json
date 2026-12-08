@@ -43,13 +43,13 @@
         "pix_price": {
           "type": "liquid",
           "settings": {
-            "liquid": "<div style=\"display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 0\">{% render 'price-pix', product: product, size: 'md' %}{% render 'badge-envio-rapido' %}</div>"
+            "liquid": "<div class=\"aura-pdp-pix\">{% render 'price-pix', product: product, size: 'md' %}</div>"
           }
         },
         "installments": {
           "type": "liquid",
           "settings": {
-            "liquid": "{%- if product.price and product.price > 0 -%}<p class=\"product__installments text-sm\" style=\"margin:6px 0 0;opacity:.85\">ou em até <strong>2x de {{ product.price | divided_by: 2 | money }}</strong> sem juros</p>{%- endif -%}"
+            "liquid": "{%- if product.price and product.price > 0 -%}<p class=\"aura-pdp-installments\"><svg width=\"16\" height=\"12\" viewBox=\"0 0 24 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"1\" y=\"1\" width=\"22\" height=\"16\" rx=\"2\"/><line x1=\"1\" y1=\"6\" x2=\"23\" y2=\"6\"/></svg><span>ou em até <strong>2x de {{ product.price | divided_by: 2 | money }}</strong> sem juros</span></p>{%- endif -%}"
           }
         },
         "cashback": {
@@ -62,7 +62,7 @@
         "pronta_entrega": {
           "type": "liquid",
           "settings": {
-            "liquid": "<div style=\"margin:14px 0 0\">{% render 'badge-pronta-entrega', product: product %}</div>"
+            "liquid": "<div class=\"aura-pdp-badges\">{% render 'badge-pronta-entrega', product: product %}{% render 'badge-envio-rapido' %}</div>"
           }
         },
         "shipping_geo": {
@@ -167,8 +167,8 @@
         "vendor",
         "title",
         "judgeme_badge",
-        "pix_price",
         "price",
+        "pix_price",
         "installments",
         "cashback",
         "pronta_entrega",

@@ -156,8 +156,13 @@
             {%- when 'price' -%}
               <div class="product__price grid gap-3" {{ block.shopify_attributes }}>
                 {%- unless title_block_show_price -%}
-                  <div class="no-js-hidden" id="Price-{{ section.id }}">
+                  <div class="no-js-hidden aura-price-row" id="Price-{{ section.id }}">
                     {%- render 'product-price', product: product, use_variant: true, class: 'flex flex-wrap items-baseline gap-2 lg:gap-1d5' -%}
+                    {%- assign price_variant = product.selected_or_first_available_variant -%}
+                    {%- if price_variant.compare_at_price > price_variant.price -%}
+                      {%- assign aura_off = price_variant.compare_at_price | minus: price_variant.price | times: 100.0 | divided_by: price_variant.compare_at_price | round -%}
+                      <span class="aura-price-off">-{{ aura_off }}%</span>
+                    {%- endif -%}
                   </div>
 
                   {%- assign product_form_installment_id = 'ProductFormInstallment-' | append: section.id -%}
