@@ -237,16 +237,22 @@
           {%- comment -%} Judge.me preview badge — estrelas + nº de avaliações compactos sob o título {%- endcomment -%}
           <span class="jdgm-widget jdgm-preview-badge product-card__jdgm" data-id="{{ product.id }}" style="display:block;margin-top:4px"></span>
           {%- comment -%} Badge "frete grátis pra você" — só aparece quando visitante é da Baixada Santista (controlado por aura-geo-detect) {%- endcomment -%}
-          <span class="aura-local-badge" aria-hidden="true">📍 Frete grátis pra você</span>
+          <span class="aura-local-badge" aria-hidden="true">{%- render 'icon-accordion', icon: 'truck', size: 'xs' -%}Frete grátis pra você</span>
         </p>
         <div class="product-card__price-stack">
-          {%- render 'product-price', product: product, class: 'flex flex-wrap items-baseline gap-2' -%}
+          <div class="aura-price-row">
+            {%- render 'product-price', product: product, class: 'flex flex-wrap items-baseline gap-2' -%}
+            {%- if product.compare_at_price > product.price -%}
+              {%- assign aura_off = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
+              <span class="aura-price-off">-{{ aura_off }}%</span>
+            {%- endif -%}
+          </div>
           {%- comment -%} Pix price compacto sob o preço regular {%- endcomment -%}
           <span class="product-card__pix">{%- render 'price-pix', product: product, size: 'sm' -%}</span>
           {%- if product.price > 0 -%}
             <span class="product-card__installments-mini">
               <svg width="14" height="10" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="2"/><line x1="1" y1="6" x2="23" y2="6"/></svg>
-              ou <strong>2x de {{ product.price | divided_by: 2 | money }}</strong> sem juros
+              <span>ou <strong>2x de {{ product.price | divided_by: 2 | money }}</strong> sem juros</span>
             </span>
           {%- endif -%}
         </div>
