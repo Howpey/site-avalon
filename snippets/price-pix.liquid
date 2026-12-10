@@ -12,11 +12,9 @@
 -%}
 {%- if product.price > 0 -%}
 <span class="aura-pix aura-pix--{{ size | default: 'md' }}" title="Preço com desconto via Pix">
-  {%- comment -%} Logo Pix oficial: 4 quadrantes formando o "X" característico em branco {%- endcomment -%}
-  <svg class="aura-pix__icon" width="14" height="14" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true">
-    <path d="M22.2 22.2c-1.1 0-2.2-.4-3-1.3l-4.4-4.4c-.3-.3-.9-.3-1.2 0l-4.4 4.4c-.8.8-2 1.3-3 1.3H4.7l5.6 5.6c1.8 1.8 4.6 1.8 6.3 0l5.6-5.6h-.0z"/>
-    <path d="M6.2 9.7c1.1 0 2.2.4 3 1.3l4.4 4.4c.3.3.9.3 1.2 0l4.4-4.4c.8-.8 2-1.3 3-1.3h.7L17.4 4.1c-1.8-1.8-4.6-1.8-6.3 0L5.5 9.7h.7z"/>
-    <path d="M27.3 12.8L23.9 9.4c-.1 0-.2.1-.3.1h-1.4c-.8 0-1.5.3-2.1.9l-4.4 4.4c-.4.4-.9.6-1.4.6s-1-.2-1.4-.6L8.5 10.4c-.6-.6-1.3-.9-2.1-.9H4.7c-.1 0-.2 0-.3-.1L1.1 12.8c-1.8 1.8-1.8 4.6 0 6.3l3.3 3.3c.1 0 .2-.1.3-.1h1.7c.8 0 1.5-.3 2.1-.9l4.4-4.4c.8-.8 2.1-.8 2.9 0l4.4 4.4c.6.6 1.3.9 2.1.9h1.4c.1 0 .2 0 .3.1l3.3-3.3c1.8-1.8 1.8-4.6 0-6.3z"/>
+  {%- comment -%} Logo Pix (path do Simple Icons, viewBox 24) {%- endcomment -%}
+  <svg class="aura-pix__icon" width="14" height="14" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true">
+    <path d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/>
   </svg>
   <strong>{{ pix_cents | money }}</strong>
   <span class="aura-pix__label">no Pix</span>
