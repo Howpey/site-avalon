@@ -2116,6 +2116,12 @@
         "info": "t:settings.empty_state_collection_info"
       },
       {
+        "type": "checkbox",
+        "id": "enable_search",
+        "label": "t:settings_schema.search.settings.enable_search.label",
+        "default": true
+      },
+      {
         "type": "header",
         "content": "t:names.predictive_search"
       },
