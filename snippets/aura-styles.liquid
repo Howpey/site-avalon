@@ -3,19 +3,19 @@
   Incluído via {% render 'aura-styles' %} no css-variables.liquid (head global).
 {%- endcomment -%}
 <style>
-  /* === Preço Pix: linha em dourado escuro (7.2:1 no branco) === */
+  /* === Preço Pix: ícone + valor no verde oficial do Pix === */
   .aura-pix {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #7a5a26;
+    color: #32BCAD;
     font-size: 0.95rem;
     line-height: 1.2;
     font-weight: 500;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
-  .aura-pix__icon { flex: 0 0 auto; width: 16px; height: 16px; color: #32BCAD; /* verde oficial do Pix */ }
+  .aura-pix__icon { flex: 0 0 auto; width: 16px; height: 16px; }
   .aura-pix strong { font-weight: 600; letter-spacing: -.01em; }
   .aura-pix__label { color: #525252; font-weight: 400; }
   /* ícone + gap iguais aos da linha de parcelas, pro texto alinhar */
