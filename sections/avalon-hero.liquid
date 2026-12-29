@@ -1,0 +1,161 @@
+{%- comment -%}
+  Hero de cena da home: imagem em tela cheia, nuvens no pé e título em duas linhas.
+  O cabeçalho transparente é o do próprio tema (atributo allow-transparent-header).
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- assign text_font = s.font_line_1 | font_modify: 'style', 'normal' | default: s.font_line_1 -%}
+{%- style -%}
+  {{ s.font_line_1 | font_face: font_display: 'swap' }}
+  {{ text_font | font_face: font_display: 'swap' }}
+
+  #shopify-section-{{ section.id }} {
+    --hero-dark: 18 12 8;
+    --hero-ivory: #f6ead8;
+    --hero-height: max(100svh - var(--topbar-height, 48px), 620px);
+  }
+
+  .avalon-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: var(--hero-height);
+    padding: 220px 20px clamp(64px, 11svh, 116px);
+    background: rgb(var(--hero-dark));
+    color: var(--hero-ivory);
+    text-align: center;
+  }
+  .avalon-hero__scene { position: absolute; inset: 0; z-index: -2; }
+  .avalon-hero__scene img { width: 100%; height: 100%; object-fit: cover; object-position: 47% 0; }
+  .avalon-hero__scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(rgb(var(--hero-dark) / .62), transparent 26%),
+      radial-gradient(52% 30% at 50% 66%, rgb(var(--hero-dark) / .55), transparent),
+      linear-gradient(transparent 60%, rgb(var(--hero-dark) / .75) 88%);
+  }
+  .avalon-hero__clouds {
+    position: absolute;
+    z-index: -1;
+    left: -6%;
+    top: calc(100% - 25vw);
+    width: 112%;
+    max-width: none;
+    height: auto;
+    opacity: .8;
+    -webkit-mask-image: linear-gradient(#000 26%, transparent 50%);
+    mask-image: linear-gradient(#000 26%, transparent 50%);
+    animation: avalon-hero-drift 26s ease-in-out infinite alternate;
+  }
+  @keyframes avalon-hero-drift { from { transform: translateX(-2.5%); } to { transform: translateX(2.5%); } }
+
+  .avalon-hero__title { margin: 0; color: #fff; line-height: .94; text-transform: uppercase; }
+  .avalon-hero__title span { display: block; }
+  .avalon-hero__line-1 {
+    font-family: {{ s.font_line_1.family }}, {{ s.font_line_1.fallback_families }};
+    font-style: {{ s.font_line_1.style }};
+    font-weight: {{ s.font_line_1.weight }};
+    font-size: clamp(3.75rem, min(9vw, 16svh), 9rem);
+    letter-spacing: 0;
+  }
+  .avalon-hero__line-2 { font-size: clamp(3.5rem, min(8.2vw, 14.6svh), 8.2rem); font-weight: 700; letter-spacing: -.02em; }
+  .avalon-hero__text { max-width: 25em; margin: 22px 0 0; font: {{ text_font.weight }} clamp(1.25rem, 1.75vw, 1.625rem)/1.35 {{ text_font.family }}, {{ text_font.fallback_families }}; text-wrap: balance; }
+  .avalon-hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 26px; }
+  .avalon-hero__button {
+    display: inline-grid;
+    place-items: center;
+    min-height: 52px;
+    padding: 0 34px;
+    border: 1px solid var(--hero-ivory);
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .15s, color .15s;
+  }
+  .avalon-hero__button--fill { background: var(--hero-ivory); color: rgb(var(--hero-dark)); }
+  .avalon-hero__button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  @media (hover: hover) and (pointer: fine) {
+    .avalon-hero__button--fill:hover { background: #e6d3b6; }
+    .avalon-hero__button--line:hover { background: var(--hero-ivory); color: rgb(var(--hero-dark)); }
+  }
+
+  @media screen and (max-width: 767px) {
+    .avalon-hero { padding-bottom: 116px; }
+    .avalon-hero__clouds { left: -60%; top: calc(100% - 58vw); width: 220%; }
+    .avalon-hero__scene::after {
+      background:
+        linear-gradient(rgb(var(--hero-dark) / .6), transparent 24%),
+        linear-gradient(transparent 38%, rgb(var(--hero-dark) / .72) 72%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { .avalon-hero__clouds { animation: none; } }
+
+  {%- if s.transparent_header and settings.white_logo == blank %}
+  /* A loja só tem o logo preto: fica branco só enquanto o fundo do cabeçalho está transparente */
+  .header__logo .logo { filter: brightness(var(--header-background-opacity)) invert(calc(1 - var(--header-background-opacity))); }
+  {%- endif %}
+{%- endstyle -%}
+
+<div class="avalon-hero"{% if s.transparent_header %} allow-transparent-header{% endif %}>
+  {%- if s.image != blank -%}
+    {%- assign mobile = s.image_mobile | default: s.image -%}
+    <picture class="avalon-hero__scene">
+      <source
+        media="(max-width: 767px)"
+        srcset="{{ mobile | image_url: width: 600 }} 600w, {{ mobile | image_url: width: 900 }} 900w, {{ mobile | image_url: width: 1190 }} 1190w"
+        sizes="100vw"
+      >
+      {{
+        s.image
+        | image_url: width: 2720
+        | image_tag: widths: '1000, 1400, 1800, 2200, 2720', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: s.image.alt
+      }}
+    </picture>
+  {%- endif -%}
+  {%- if s.clouds != blank -%}
+    {{ s.clouds | image_url: width: 1800 | image_tag: widths: '900, 1800', sizes: '112vw', loading: 'eager', class: 'avalon-hero__clouds', alt: '' }}
+  {%- endif -%}
+
+  {%- if s.line_1 != blank or s.line_2 != blank -%}
+    <h2 class="avalon-hero__title heading">
+      {%- if s.line_1 != blank %}<span class="avalon-hero__line-1">{{ s.line_1 | escape }}</span>{% endif %}
+      {% if s.line_2 != blank %}<span class="avalon-hero__line-2">{{ s.line_2 | escape }}</span>{% endif -%}
+    </h2>
+  {%- endif -%}
+  {%- if s.text != blank -%}<p class="avalon-hero__text">{{ s.text | escape }}</p>{%- endif -%}
+  {%- if s.button_1 != blank or s.button_2 != blank -%}
+    <div class="avalon-hero__actions">
+      {%- if s.button_1 != blank -%}<a class="avalon-hero__button avalon-hero__button--fill" href="{{ s.link_1 | default: routes.all_products_collection_url }}">{{ s.button_1 | escape }}</a>{%- endif -%}
+      {%- if s.button_2 != blank -%}<a class="avalon-hero__button avalon-hero__button--line" href="{{ s.link_2 | default: routes.all_products_collection_url }}">{{ s.button_2 | escape }}</a>{%- endif -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Hero de cena",
+  "settings": [
+    { "type": "checkbox", "id": "transparent_header", "label": "Cabeçalho transparente sobre a imagem", "default": true },
+    { "type": "header", "content": "Imagens" },
+    { "type": "image_picker", "id": "image", "label": "Cena (computador)", "info": "Horizontal, 2720 x 1530 px" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Cena (celular)", "info": "Vertical, 1190 x 1530 px" },
+    { "type": "image_picker", "id": "clouds", "label": "Nuvens no pé da imagem", "info": "PNG ou WebP com fundo transparente" },
+    { "type": "header", "content": "Texto" },
+    { "type": "text", "id": "line_1", "label": "Título, linha 1", "default": "O cheiro" },
+    { "type": "font_picker", "id": "font_line_1", "label": "Fonte da linha 1", "default": "newsreader_i4" },
+    { "type": "text", "id": "line_2", "label": "Título, linha 2", "default": "que fica" },
+    { "type": "text", "id": "text", "label": "Texto de apoio", "default": "Perfumes árabes e de nicho originais, em frasco ou decant." },
+    { "type": "header", "content": "Botões" },
+    { "type": "text", "id": "button_1", "label": "Botão principal", "default": "Ver perfumes" },
+    { "type": "url", "id": "link_1", "label": "Link do botão principal" },
+    { "type": "text", "id": "button_2", "label": "Segundo botão", "default": "Ver decants" },
+    { "type": "url", "id": "link_2", "label": "Link do segundo botão" }
+  ],
+  "presets": [{ "name": "Hero de cena" }]
+}
+{% endschema %}
